@@ -1,0 +1,39 @@
+<% content_for :title, "Threads — Auto Draft" %>
+
+<div class="mb-6 flex items-end justify-between">
+  <h1 class="font-display text-3xl font-semibold tracking-tight">Threads</h1>
+  <div class="flex items-center gap-1 text-sm">
+    <%= link_to "Needs you", threads_path(filter: "needs_reply"),
+          class: "rounded-lg px-3 py-1.5 font-medium #{@filter == "needs_reply" ? "bg-surface-2 text-ink" : "text-muted hover:text-ink"}" %>
+    <%= link_to "All", threads_path(filter: "all"),
+          class: "rounded-lg px-3 py-1.5 font-medium #{@filter == "all" ? "bg-surface-2 text-ink" : "text-muted hover:text-ink"}" %>
+  </div>
+</div>
+
+<% if @messages.empty? %>
+  <div class="card px-8 py-14 text-center">
+    <p class="font-display text-xl">Nothing here yet.</p>
+    <p class="mt-1 text-muted">Once your inbox syncs, threads that need a reply show up here.</p>
+  </div>
+<% else %>
+  <div class="space-y-3">
+    <% @messages.each do |message| %>
+      <% draft = message.latest_draft %>
+      <%= link_to thread_path(message.thread_id), class: "card block px-5 py-4 transition-colors hover:bg-surface-2/50" do %>
+        <div class="flex items-center justify-between gap-3">
+          <p class="truncate text-sm font-medium text-ink"><%= message.sender_label %></p>
+          <span class="shrink-0 text-xs text-muted"><%= time_ago_in_words(message.message_date) rescue "" %><%= " ago" if message.message_date %></span>
+        </div>
+        <p class="mt-0.5 truncate text-sm text-ink"><%= message.subject.presence || "(no subject)" %></p>
+        <% if message.summary.present? %>
+          <p class="mt-1 truncate text-sm text-muted"><%= message.summary %></p>
+        <% end %>
+        <% if draft && draft.status.in?(%w[pending saved]) %>
+          <span class="mt-2 inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">✦ Draft ready</span>
+        <% elsif draft&.sent? %>
+          <span class="mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-success">Sent</span>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

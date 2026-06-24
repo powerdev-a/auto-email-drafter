@@ -1,0 +1,29 @@
+<% content_for :title, "Thread — Auto Draft" %>
+
+<%= link_to threads_path, class: "mb-5 inline-flex items-center gap-1 text-sm text-muted hover:text-ink" do %>
+  ← Threads
+<% end %>
+
+<div class="space-y-3">
+  <% @messages.each do |message| %>
+    <div class="card px-5 py-4">
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-sm font-medium <%= message.direction_outgoing? ? "text-accent" : "text-ink" %>">
+          <%= message.direction_outgoing? ? "You" : message.sender_label %>
+        </p>
+        <span class="text-xs text-muted"><%= message.message_date&.strftime("%b %-d, %-l:%M %p") %></span>
+      </div>
+      <% if message.subject.present? %>
+        <p class="mt-0.5 text-sm text-muted"><%= message.subject %></p>
+      <% end %>
+      <div class="reading mt-3 whitespace-pre-wrap text-sm"><%= message.body_text.to_s.truncate(2000) %></div>
+    </div>
+  <% end %>
+</div>
+
+<% if @draft && @draft.status.in?(%w[generating pending saved failed]) %>
+  <div class="mt-6">
+    <h2 class="mb-3 font-display text-lg">Your reply</h2>
+    <%= render "drafts/card", draft: @draft %>
+  </div>
+<% end %>

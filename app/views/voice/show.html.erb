@@ -1,0 +1,57 @@
+<% content_for :title, "Voice — Auto Draft" %>
+
+<div class="mb-6">
+  <h1 class="font-display text-3xl font-semibold tracking-tight">Your voice</h1>
+  <p class="mt-1 text-muted">What I've learned about how you write.</p>
+</div>
+
+<% if @samples_count.zero? %>
+  <div class="card px-8 py-14 text-center">
+    <p class="font-display text-xl">I'm still listening.</p>
+    <p class="mt-1 text-muted">Once I've read your sent mail, your style profile appears here.</p>
+  </div>
+<% else %>
+  <div class="card p-6">
+    <p class="reading text-lg text-ink"><%= @profile&.notes.presence || "Building your profile…" %></p>
+
+    <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <% [
+        ["Examples learned", @samples_count],
+        ["Avg length", @profile&.avg_word_count ? "#{@profile.avg_word_count} words" : "—"],
+        ["Greeting", @profile&.common_greeting || "—"],
+        ["Sign-off", @profile&.common_signoff || "—"]
+      ].each do |label, value| %>
+        <div>
+          <p class="text-xs uppercase tracking-wide text-muted"><%= label %></p>
+          <p class="mt-0.5 font-display text-lg"><%= value %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-6 card p-6">
+    <div class="flex items-center justify-between">
+      <h2 class="font-display text-lg">Getting sharper</h2>
+      <% if @avg_edit_distance %>
+        <span class="text-sm text-muted">avg edit: <%= (@avg_edit_distance * 100).round %>%</span>
+      <% end %>
+    </div>
+    <p class="mt-1 text-sm text-muted">
+      Each time you tweak a draft before sending, I learn. Smaller edits over time
+      mean I'm sounding more like you.
+    </p>
+
+    <% if @recent_edits.any? %>
+      <div class="mt-4 space-y-2">
+        <% @recent_edits.each do |edit| %>
+          <div class="flex items-center justify-between rounded-lg bg-surface-2/50 px-3 py-2 text-sm">
+            <span class="text-muted"><%= edit.created_at.strftime("%b %-d") %></span>
+            <span class="<%= edit.edit_distance.to_f < 0.25 ? "text-success" : "text-muted" %>">
+              <%= edit.edit_distance.to_f < 0.05 ? "sent as-is" : "#{(edit.edit_distance.to_f * 100).round}% changed" %>
+            </span>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

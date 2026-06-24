@@ -1,0 +1,9 @@
+<nav class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur sm:hidden">
+  <div class="mx-auto flex max-w-md items-center justify-around px-2 py-2 text-xs">
+    <% [["Today", today_path], ["Threads", threads_path], ["Voice", voice_path], ["Insights", insights_path], ["Settings", settings_path]].each do |label, path| %>
+      <%= link_to path, class: "flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 #{current_page?(path) ? "text-accent" : "text-muted"}" do %>
+        <span><%= label %></span>
+      <% end %>
+    <% end %>
+  </div>
+</nav>

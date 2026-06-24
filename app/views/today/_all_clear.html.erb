@@ -1,0 +1,9 @@
+<div class="card flex flex-col items-center px-8 py-16 text-center">
+  <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-2xl text-accent">✓</div>
+  <h2 class="font-display text-2xl font-medium">All clear.</h2>
+  <p class="reading mx-auto mt-2 text-muted">
+    You've handled everything that needed you. Enjoy the quiet — I'll be here when
+    the next one lands.
+  </p>
+  <%= button_to "Check for new mail", settings_sync_path, method: :post, class: "btn btn-ghost mt-6" %>
+</div>

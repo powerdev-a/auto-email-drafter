@@ -1,0 +1,41 @@
+<% content_for :title, "Insights — Auto Draft" %>
+
+<div class="mb-6">
+  <h1 class="font-display text-3xl font-semibold tracking-tight">Insights</h1>
+  <p class="mt-1 text-muted">The time you're getting back.</p>
+</div>
+
+<div class="card bg-accent-soft p-8 text-center">
+  <p class="text-sm font-medium uppercase tracking-wide text-accent">Time reclaimed</p>
+  <p class="mt-2 font-display text-5xl font-semibold text-ink"><%= @total_hours %><span class="text-2xl"> hrs</span></p>
+  <p class="mt-2 text-sm text-muted">across <%= pluralize(@total_sent, "reply") %> sent in your voice</p>
+</div>
+
+<div class="mt-6 grid grid-cols-2 gap-4">
+  <div class="card p-5 text-center">
+    <p class="font-display text-3xl"><%= @this_week&.drafts_sent || 0 %></p>
+    <p class="mt-1 text-sm text-muted">sent this week</p>
+  </div>
+  <div class="card p-5 text-center">
+    <p class="font-display text-3xl"><%= ((@this_week&.time_saved_minutes || 0) / 60.0).round(1) %> hrs</p>
+    <p class="mt-1 text-sm text-muted">saved this week</p>
+  </div>
+</div>
+
+<% if @insights.any? %>
+  <div class="mt-6 card p-6">
+    <h2 class="mb-4 font-display text-lg">Weekly history</h2>
+    <div class="space-y-3">
+      <% max = [@insights.map(&:drafts_sent).max, 1].max %>
+      <% @insights.each do |insight| %>
+        <div class="flex items-center gap-3">
+          <span class="w-20 shrink-0 text-xs text-muted"><%= insight.period_start.strftime("%b %-d") %></span>
+          <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-2">
+            <div class="h-full rounded-full bg-accent" style="width: <%= (insight.drafts_sent.to_f / max * 100).round %>%"></div>
+          </div>
+          <span class="w-8 shrink-0 text-right text-xs text-muted"><%= insight.drafts_sent %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

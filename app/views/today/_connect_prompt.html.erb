@@ -1,0 +1,10 @@
+<div class="card flex flex-col items-center px-8 py-16 text-center">
+  <h2 class="font-display text-2xl font-medium">Let's connect your Gmail.</h2>
+  <p class="reading mx-auto mt-2 text-muted">
+    To learn your voice and draft replies, I need permission to read your mail and
+    save drafts. I never send anything without you.
+  </p>
+  <%= button_to "/auth/google_oauth2", method: :post, data: { turbo: false }, class: "btn btn-primary mt-6" do %>
+    Connect Google
+  <% end %>
+</div>

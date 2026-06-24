@@ -1,0 +1,9 @@
+<% flash.each do |type, message| %>
+  <% next if message.blank? %>
+  <% tone = type.to_s == "alert" ? "border-warning/40 text-warning" : "border-success/40 text-success" %>
+  <div class="mx-auto mt-4 w-full max-w-3xl px-5" data-controller="dismiss" data-action="animationend->dismiss#hide">
+    <div class="card flex items-center gap-3 border <%= tone %> px-4 py-3 text-sm">
+      <span class="text-ink"><%= message %></span>
+    </div>
+  </div>
+<% end %>

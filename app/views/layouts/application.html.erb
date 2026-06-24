@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-controller="theme">
+  <head>
+    <title><%= content_for(:title) || "Auto Email Draft" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Auto Email Draft">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+
+    <%# Set theme before paint to avoid a flash of the wrong color scheme. %>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-paper text-ink antialiased">
+    <% if signed_in? %>
+      <%= turbo_stream_from current_user %>
+      <%= render "shared/top_bar" %>
+    <% end %>
+
+    <%= render "shared/flash" %>
+
+    <main class="<%= signed_in? ? "mx-auto w-full max-w-3xl px-5 pb-24 pt-8 sm:pt-12" : "" %>">
+      <%= yield %>
+    </main>
+
+    <% if signed_in? %>
+      <%= render "shared/mobile_nav" %>
+    <% end %>
+  </body>
+</html>

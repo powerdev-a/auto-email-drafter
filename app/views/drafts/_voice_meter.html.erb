@@ -1,0 +1,12 @@
+<% percent = draft.voice_match_percent %>
+<% if percent %>
+  <div class="flex shrink-0 items-center gap-1.5" title="How confident I am this sounds like you (based on <%= draft.examples_used %> examples)">
+    <div class="flex items-center gap-0.5">
+      <% filled = (percent / 20.0).round %>
+      <% 5.times do |i| %>
+        <span class="h-1.5 w-1.5 rounded-full <%= i < filled ? "bg-accent" : "bg-line" %>"></span>
+      <% end %>
+    </div>
+    <span class="text-xs text-muted">sounds like you</span>
+  </div>
+<% end %>

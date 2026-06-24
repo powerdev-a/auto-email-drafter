@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
+@import "tailwindcss";
+
+/* Manual dark mode: toggled by adding `.dark` on <html>. Falls back to the
+   user's chosen preference stored in localStorage (see theme_controller). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Semantic design tokens -------------------------------------------------
+   Defined as CSS variables so a single `.dark` class swap re-themes the whole
+   app at runtime. The palette is intentionally warm and low-stimulation:
+   this is a calm assistant, not a dense inbox. */
+:root {
+  --paper: #faf9f7;        /* warm off-white, not stark white */
+  --surface: #ffffff;
+  --surface-2: #f4f2ee;
+  --border: #ece9e3;       /* barely-there hairlines */
+  --ink: #1c1b19;          /* warm near-black */
+  --muted: #78736b;        /* warm gray */
+  --accent: #4f6bed;       /* calm indigo: trust + focus */
+  --accent-ink: #ffffff;
+  --accent-soft: #eef1fe;
+  --success: #3f9e6a;
+  --warning: #c9893f;
+}
+
+.dark {
+  --paper: #16151a;        /* warm charcoal, never pure black */
+  --surface: #201f26;
+  --surface-2: #2a2933;
+  --border: #2c2b33;
+  --ink: #f4f2ee;
+  --muted: #9b968e;
+  --accent: #8aa0ff;       /* lifted indigo for contrast on dark */
+  --accent-ink: #16151a;
+  --accent-soft: #262a40;
+  --success: #5cb98a;
+  --warning: #d6a05c;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-reading: "Newsreader", ui-serif, Georgia, serif;
+
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The signature object of the product: a calm, floating card. */
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 1px 2px rgba(28, 27, 25, 0.04), 0 8px 24px -16px rgba(28, 27, 25, 0.18);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    padding: 0.625rem 1.1rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover { opacity: 0.92; }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--ink); background-color: var(--surface-2); }
+
+  .reading {
+    font-family: var(--font-reading);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 40rem; /* comfortable reading measure */
+  }
+
+  /* Gentle word-by-word reveal while a draft streams in. */
+  .shimmer {
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 37%, var(--surface-2) 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+    border-radius: 0.5rem;
+  }
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: 0 0; }
+  }
+}

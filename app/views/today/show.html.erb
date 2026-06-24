@@ -1,0 +1,30 @@
+<% content_for :title, "Today — Auto Draft" %>
+
+<div class="mb-8">
+  <h1 class="font-display text-3xl font-semibold tracking-tight">
+    Good <%= Time.current.hour < 12 ? "morning" : Time.current.hour < 18 ? "afternoon" : "evening" %>, <%= current_user.display_name %>.
+  </h1>
+  <p class="mt-1 text-muted">
+    <% if @remaining.to_i.positive? %>
+      <%= pluralize(@remaining, "reply") %> ready for your review.
+    <% else %>
+      You're all caught up.
+    <% end %>
+  </p>
+</div>
+
+<% if @account.nil? || @account.access_token.blank? %>
+  <%= render "today/connect_prompt" %>
+<% elsif !current_user.onboarded? && @account.sync_status.in?(%w[pending syncing]) %>
+  <%= render "today/learning" %>
+<% elsif @current.present? %>
+  <%= render "drafts/card", draft: @current %>
+
+  <% if @remaining > 1 %>
+    <p class="mt-6 text-center text-sm text-muted">
+      <%= @remaining - 1 %> more after this — clear them one at a time.
+    </p>
+  <% end %>
+<% else %>
+  <%= render "today/all_clear" %>
+<% end %>
